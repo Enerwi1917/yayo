@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #f4f4f9;
+  }
+  .flashcard {
+    width: 90%;
+    max-width: 350px;
+    min-height: 150px;
+    border: 2px solid #4CAF50;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 16px;
+  }
+  .back {
+    display: none;
+    background: #4CAF50;
+    color: white;
+  }
+  .flashcard.show-back .front {
+    display: none;
+  }
+  .flashcard.show-back .back {
+    display: flex;
+  }
+</style>
+</head>
+<body>
+
+<div class="flashcard">
+  <div class="front">Hasan Yoldaş'ın en sevdiği şey nedir? (Kırmızı çizgi olarak gördüğü)</div>
+  <div class="back">Lahmacun</div>
+</div>
+
+<div class="flashcard">
+  <div class="front">Altından bir kalbe sahip olan Yalçın Yoldaş'ın kalbi kaç ayardır?</div>
+  <div class="back">24</div>
+</div>
+
+<div class="flashcard">
+  <div class="front">24 nerenin plakasıdır?</div>
+  <div class="back">Erzincan</div>
+</div>
+
+<div class="flashcard">
+  <div class="front">Mülksüzleşenlerin daha da mülksüzleşmesi ne anlama gelir?</div>
+  <div class="back">Panelden sonra bütün 20 Euro'ları cebinden çekmek</div>
+</div>
+
+<script>
+  document.querySelectorAll('.flashcard').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('show-back');
+    });
+    card.addEventListener('touchstart', () => {
+      card.classList.toggle('show-back');
+    });
+  });
+</script>
+
+</body>
+</html>
+
